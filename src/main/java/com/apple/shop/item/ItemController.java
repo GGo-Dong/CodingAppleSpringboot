@@ -1,14 +1,11 @@
-package com.apple.shop;
+package com.apple.shop.item;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.ResponseEntity;
 import org.springframework.ui.Model;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 
 @Controller
@@ -31,7 +28,7 @@ public class ItemController {
     }
 
     @PostMapping("/add")
-    String addPost (String title, Integer price) {
+    String addPost(String title, Integer price) {
         itemService.saveItem(title, price);
         return "redirect:/list";
     }
@@ -44,5 +41,23 @@ public class ItemController {
             model.addAttribute("data", item);
             return "detail.html";
         }
+    }
+
+    @GetMapping("/edit/{id}")
+    String edit(Model model, @PathVariable Long id) {
+        Optional<Item> result = itemRepository.findById(id);
+        if(result.isPresent()) {
+            model.addAttribute("data", result.get());
+            return "edit.html";
+        }
+        else {
+            return "redirect:/list";
+        }
+    }
+
+    @PostMapping("/edit")
+    String editItem(String title, Integer price, Long id) {
+        itemService.editItem(title, price, id);
+        return "redirect:/list";
     }
 }

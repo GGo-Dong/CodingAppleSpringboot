@@ -1,4 +1,4 @@
-package com.apple.shop;
+package com.apple.shop.item;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -31,4 +31,17 @@ public class ItemService {
         if(result.isPresent()) return result.get();
         else return null;
     }
+
+    public void editItem(String title, Integer price, Long id) {
+        if(price < 0 || title.length() >= 100) {
+            throw new RuntimeException();
+        }
+        Item item = new Item();
+        item.setId(id);
+        item.setTitle(title);
+        item.setPrice(price);
+        itemRepository.save(item);
+    }
+
+
 }

@@ -15,9 +15,11 @@
 <div class="card" th:each="item : ${items}">
     <img src="https://placehold.co/300">
     <div>
-        <h4 th:text="${item.title}"></h4>
-        <a th:href="@{ '/detail/' + ${item.id} }">링크</a>
+        <a th:href="@{ '/detail/' + ${item.id} }">
+            <h4 th:text="${item.title}"></h4>
+        </a>
         <p th:text="${item.price + '원'}"></p>
+        <a th:href="@{ '/edit/' + ${item.id} }">✏️</a>
     </div>
 </div>
 </body>
